@@ -60,7 +60,7 @@ Bingenberger wird als Collaborator eingeladen. `main` ist dort per Branch Protec
 (Pull Request + Review, CODEOWNERS siehe `.github/CODEOWNERS`).
 
 Wichtig wegen der bereinigten Fork-History: `asbl/mathe-apps-grundschul-engine` hat durch `git filter-repo`
-**keine gemeinsamen Commits** mehr mit `Bingenberger/mathe_lernapps`. PRs zum Original therefore nicht aus dem
+**keine gemeinsamen Commits** mehr mit `Bingenberger/mathe_lernapps`. PRs zum Original also nicht aus dem
 Fork öffnen, sondern: frischen Branch ab `upstream/main` im Original anlegen und die gewünschten Commits
 cherry-picken (`git fetch https://github.com/Bingenberger/mathe_lernapps.git main`, Branch ab FETCH_HEAD,
 `git cherry-pick <sha>` aus der Grundschul-Engine). Umgekehrt bleibt der wöchentliche Abgleich in die
