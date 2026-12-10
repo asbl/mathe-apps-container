@@ -1,0 +1,69 @@
+# Baut die Sammlung mit beiden Engines, führt alle Tests aus und veröffentlicht dist/ (Sek-Engine) auf GitHub Pages.
+# Die Engines und Apps liegen als Submodule vor; die Submodule werden flach geklont (fetch-depth: 1), damit die
+# historische Blob-Größe der Engines nicht mit heruntergeladen wird (siehe README: Klonen).
+name: Bauen, testen, veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [grundschule, sek]
+    runs-on: ubuntu-24.04      # Playwright 1.58 unterstützt ubuntu-latest (26.04) noch nicht
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-dejavu-core fonts-noto-core > /dev/null
+      - name: Bauen und alle Tests (Engine ${{ matrix.engine }})
+        env:
+          PW_PATH: ${{ github.workspace }}/node_modules/playwright
+        run: python3 tools/sammlung.py test --engine ${{ matrix.engine }} --e2e
+      - name: Größenprüfung (keine großen Dateien einchecken)
+        run: |
+          git ls-files -z | xargs -0 du -b | sort -rn | head -5
+          big=$(git ls-files -z | xargs -0 du -b | awk '$1 > 1000000 {print $2}')
+          [ -z "$big" ] || { echo "Dateien über 1 MB eingecheckt: $big"; exit 1; }
+      - name: Seite vorbereiten
+        if: matrix.engine == 'sek' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: rm -rf dist/texte
+      - uses: actions/upload-pages-artifact@v3
+        if: matrix.engine == 'sek' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

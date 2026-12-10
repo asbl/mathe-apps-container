@@ -1,0 +1,268 @@
+{
+  "quelle": "unterricht/mathematik/klasse-05/lernstandsdiagnose/arithmetische-grundlagen",
+  "stand": "2026-12-04",
+  "hinweis": "Zuordnung Kompetenz+Stufe des Foerderkurses auf Apps/Modi des Forks. Gepflegt, nicht abgeleitet; nur Apps mit vorhandenen Klasse-5-Stufen (Prio 1 laut Plan Abschnitt 6).",
+  "kompetenzen": [
+    {
+      "id": "addition",
+      "stufen": [
+        "stufe-1",
+        "stufe-2"
+      ],
+      "apps": [
+        {
+          "app": "b3_rechenstrich",
+          "modi": [
+            "strahl",
+            "schritt",
+            "meinweg",
+            "geschickt"
+          ]
+        },
+        {
+          "app": "b5_schriftlich_addieren",
+          "modi": [
+            "material",
+            "begleitet",
+            "selbst"
+          ]
+        },
+        {
+          "app": "b4_aufgabenfamilien",
+          "modi": [
+            "ergaenzen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subtraktion",
+      "stufen": [
+        "stufe-1",
+        "stufe-2"
+      ],
+      "apps": [
+        {
+          "app": "b3_rechenstrich",
+          "modi": [
+            "strahl",
+            "schritt",
+            "meinweg",
+            "geschickt"
+          ]
+        },
+        {
+          "app": "b6_schriftlich_subtrahieren",
+          "modi": [
+            "material",
+            "begleitet",
+            "selbst"
+          ]
+        },
+        {
+          "app": "b4_aufgabenfamilien",
+          "modi": [
+            "unterschied"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiplikation",
+      "stufen": [
+        "stufe-1",
+        "stufe-2"
+      ],
+      "apps": [
+        {
+          "app": "c1_malaufgaben",
+          "modi": [
+            "gleich",
+            "gruppen",
+            "bild"
+          ],
+          "klassen_ausbau": true
+        },
+        {
+          "app": "c2_malwinkel",
+          "modi": [
+            "erkunden",
+            "zeige",
+            "kern"
+          ],
+          "klassen_ausbau": true
+        },
+        {
+          "app": "c3_einmaleins",
+          "modi": [
+            "tafel",
+            "reihe",
+            "blitz"
+          ],
+          "klassen_ausbau": true
+        },
+        {
+          "app": "c5_malkreuz",
+          "modi": [
+            "rechteck",
+            "malkreuz",
+            "kleckse",
+            "bruecke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "division",
+      "stufen": [
+        "stufe-1",
+        "stufe-2"
+      ],
+      "apps": [
+        {
+          "app": "c4_teilen",
+          "modi": [
+            "verteilen",
+            "aufteilen",
+            "zuordnen",
+            "rest"
+          ]
+        },
+        {
+          "app": "c5_malkreuz",
+          "modi": [
+            "teilen"
+          ]
+        },
+        {
+          "app": "c7_schriftlich_dividieren",
+          "modi": [
+            "begleitet",
+            "selbst"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operationsverstaendnis",
+      "stufen": [
+        "stufe-1a",
+        "stufe-1b",
+        "stufe-1c",
+        "stufe-2",
+        "stufe-3"
+      ],
+      "apps": [
+        {
+          "app": "b2_aufgabenwerkstatt",
+          "modi": [
+            "doppel",
+            "helfer",
+            "leiter",
+            "tafel"
+          ],
+          "klassen_ausbau": true
+        },
+        {
+          "app": "b4_aufgabenfamilien",
+          "modi": [
+            "familie",
+            "pfeil"
+          ]
+        },
+        {
+          "app": "b8_rechengeschichten",
+          "modi": [
+            "passiert",
+            "zeichen",
+            "stellen"
+          ],
+          "klassen_ausbau": true
+        },
+        {
+          "app": "d5_gleich_werkstatt",
+          "modi": [
+            "waage",
+            "stimmt",
+            "platzhalter"
+          ],
+          "klassen_ausbau": true
+        }
+      ]
+    },
+    {
+      "id": "ueberschlag",
+      "stufen": [
+        "stufe-1"
+      ],
+      "apps": [
+        {
+          "app": "b7_rechendetektiv",
+          "modi": [
+            "ueberschlag",
+            "schnell"
+          ]
+        },
+        {
+          "app": "b5_schriftlich_addieren",
+          "modi": [
+            "ueberschlag"
+          ]
+        },
+        {
+          "app": "c6_schriftlich_multiplizieren",
+          "modi": [
+            "ueberschlag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zahlenverstaendnis",
+      "stufen": [
+        "stufe-1",
+        "stufe-2a",
+        "stufe-2b",
+        "stufe-3"
+      ],
+      "apps": [
+        {
+          "app": "a5_zahlenstrahl",
+          "modi": [
+            "ablesen",
+            "setzen",
+            "ordnen",
+            "springen",
+            "schaetzen"
+          ]
+        },
+        {
+          "app": "a8_stellenwert",
+          "modi": [
+            "buendeln",
+            "material",
+            "verschieben"
+          ]
+        },
+        {
+          "app": "a9_vergleichen",
+          "modi": [
+            "mehr",
+            "gleich",
+            "zeichen",
+            "ordnen"
+          ],
+          "klassen_ausbau": true
+        },
+        {
+          "app": "a12_runden",
+          "modi": [
+            "runde",
+            "bereich",
+            "ueberschlag"
+          ]
+        }
+      ]
+    }
+  ]
+}

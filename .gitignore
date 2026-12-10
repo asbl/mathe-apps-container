@@ -1,0 +1,10 @@
+# Build-Ausgabe (nicht versioniert)
+dist/
+build/
+
+# lokal, nie committet
+tests/env.local.sh
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

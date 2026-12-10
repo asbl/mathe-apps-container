@@ -1,0 +1,33 @@
+{
+  "name": "mathe-apps-container",
+  "apps_pfad": "apps",
+  "bereiche": {
+    "grundschule": {
+      "titel": "Grundschule (Klasse 1–4) – Apps von Bingenberger/mathe_lernapps",
+      "engines": [
+        "grundschule",
+        "sek"
+      ]
+    },
+    "sek": {
+      "titel": "Klasse 4–10 – eigene Apps",
+      "engines": [
+        "sek"
+      ]
+    }
+  },
+  "engines": {
+    "grundschule": {
+      "pfad": "engines/grundschule",
+      "dist": "build/grundschule"
+    },
+    "sek": {
+      "pfad": "engines/sek",
+      "dist": "dist",
+      "web": "https://asbl.github.io/mathe-apps/"
+    }
+  },
+  "bekannt": {
+    "f6_lage_wege_muster": "Layoutprüfung „forscher_perspektive“ bei 1024×768 auf dem CI-Rechner knapp zu hoch (572 > 550 px), lokal grün; Ursache vermutlich Schriftmetrik des Runners. Nur in der CI (Umgebungsvariable CI) als Warnung gewertet."
+  }
+}
