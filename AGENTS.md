@@ -9,7 +9,7 @@ Zuerst `README.md` und `CONTRIBUTING.md` lesen, für die App-Schnittstelle das R
 |---|---|
 | App, Kindertexte, Handbuchtext, Aufgaben- und Browser-Test | Submodul `apps/` (asbl/mathe-apps-apps), im passenden Bereich |
 | Zuordnungen (Förderkurs, Lehrplan, Material) | `metadaten/` hier, mit Test |
-| Kern, Komponenten, Build, Regal, Kursbaukasten | **nicht hier**: PR an `asbl/mathe-apps-sek-engine`. Wenn es allgemein ist, an `asbl/mathe-apps-grundschul-engine` bzw. das Original |
+| Kern, Komponenten, Build, Regal, Kursbaukasten | **nicht hier**: PR an `asbl/mathe-apps-sek`. Wenn es allgemein ist, an `asbl/mathe-apps-grundschule` bzw. das Original |
 | Anbindung an material.it-teaching.de | Sek-Engine, `core/erweiterungen/report.js` |
 | Container (sammlung.json, tools/, CI, Doku) | hier |
 

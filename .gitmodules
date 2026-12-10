@@ -3,7 +3,7 @@
 	url = https://github.com/asbl/mathe-apps-apps.git
 [submodule "engines/grundschule"]
 	path = engines/grundschule
-	url = https://github.com/asbl/mathe-apps-grundschul-engine.git
+	url = https://github.com/asbl/mathe-apps-grundschule.git
 [submodule "engines/sek"]
 	path = engines/sek
-	url = https://github.com/asbl/mathe-apps-sek-engine.git
+	url = https://github.com/asbl/mathe-apps-sek.git

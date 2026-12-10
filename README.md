@@ -6,8 +6,8 @@ Build-Werkzeug, Metadaten und CI. Apps und Engines liegen als **Submodule**:
 
 ```
 apps/                 Submodul asbl/mathe-apps-apps – nur die Apps (grundschule/, sek/) mit Tests und Vorschaubildern
-engines/grundschule/  Submodul asbl/mathe-apps-grundschul-engine – Engine des Originals (Bingenberger/mathe_lernapps) ohne Apps
-engines/sek/          Submodul asbl/mathe-apps-sek-engine – Grundschul-Engine + Erweiterungen (Klasse 4–10, material.it-teaching.de)
+engines/grundschule/  Submodul asbl/mathe-apps-grundschule – Engine des Originals (Bingenberger/mathe_lernapps) ohne Apps
+engines/sek/          Submodul asbl/mathe-apps-sek – Grundschul-Engine + Erweiterungen (Klasse 4–10, material.it-teaching.de)
 sammlung.json         Bereiche, Engines, Apps-Pfad, Ausgabe
 tools/sammlung.py     bauen, testen, Original-Abgleich (delegiert an apps/tools/original.py)
 metadaten/            Zuordnungen, z. B. Förderkurs Klasse 5 → Apps und Übungen
@@ -16,8 +16,8 @@ test.sh               Kurzform für „tools/sammlung.py test“
 
 | Engine | Repository | wofür |
 |---|---|---|
-| Grundschul-Engine | [asbl/mathe-apps-grundschul-engine](https://github.com/asbl/mathe-apps-grundschul-engine) | das Original von [Bingenberger/mathe_lernapps](https://github.com/Bingenberger/mathe_lernapps) ohne Apps |
-| Sek-Engine | [asbl/mathe-apps-sek-engine](https://github.com/asbl/mathe-apps-sek-engine) | Grundschul-Engine + Erweiterungen |
+| Grundschul-Engine | [asbl/mathe-apps-grundschule](https://github.com/asbl/mathe-apps-grundschule) | das Original von [Bingenberger/mathe_lernapps](https://github.com/Bingenberger/mathe_lernapps) ohne Apps |
+| Sek-Engine | [asbl/mathe-apps-sek](https://github.com/asbl/mathe-apps-sek) | Grundschul-Engine + Erweiterungen |
 
 Beide Engines haben dieselbe App-Schnittstelle. Eine App, die mit der Grundschul-Engine läuft, läuft auch mit der
 Sek-Engine. Das prüft die CI bei jedem Push.
@@ -49,9 +49,13 @@ Gebraucht werden Python 3.10 oder neuer und Node.js. Für die Browser-Tests brau
 `core/`, `assets/` und `dist/` als Verknüpfung auf die gewählte Engine an. Die Tests erwarten diese Ordner wie im
 Original neben `apps/`.
 
-Fertige Dateien: <https://asbl.github.io/mathe-apps/> (Übersicht mit allen Apps, gebaut mit der Sek-Engine).
-Beim Umzug der veröffentlichten Adresse: GitHub Pages des alten Repos `asbl/mathe-apps` auf dieses Repository
-umstellen (Settings → Pages) oder das Repo umbenennen – `sammlung.json` trägt die Adresse für Links und QR-Codes.
+Veröffentlicht wird aus den Engines (jeweils `.github/workflows/pages.yml`), nicht aus diesem Container:
+
+- <https://asbl.github.io/mathe-apps-sek/> – Übersicht mit allen Apps, gebaut mit der Sek-Engine
+  (diese Adresse steht als `web` in `sammlung.json` und landet in Direktlinks und QR-Codes)
+- <https://asbl.github.io/mathe-apps-grundschule/> – Grundschul-Apps, gebaut mit der Grundschul-Engine
+
+Das alte Repository `asbl/mathe-apps` (<https://asbl.github.io/mathe-apps/>) bleibt als Altstand bestehen.
 
 ## Zusammenarbeit mit dem Original (Bingenberger/mathe_lernapps)
 
@@ -59,7 +63,7 @@ Die asbl-Repos (dieser Container, `mathe-apps-apps`, die beiden Engines) sind de
 Bingenberger wird als Collaborator eingeladen. `main` ist dort per Branch Protection geschützt
 (Pull Request + Review, CODEOWNERS siehe `.github/CODEOWNERS`).
 
-Wichtig wegen der bereinigten Fork-History: `asbl/mathe-apps-grundschul-engine` hat durch `git filter-repo`
+Wichtig wegen der bereinigten Fork-History: `asbl/mathe-apps-grundschule` hat durch `git filter-repo`
 **keine gemeinsamen Commits** mehr mit `Bingenberger/mathe_lernapps`. PRs zum Original also nicht aus dem
 Fork öffnen, sondern: frischen Branch ab `upstream/main` im Original anlegen und die gewünschten Commits
 cherry-picken (`git fetch https://github.com/Bingenberger/mathe_lernapps.git main`, Branch ab FETCH_HEAD,

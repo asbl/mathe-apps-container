@@ -24,7 +24,7 @@
     "sek": {
       "pfad": "engines/sek",
       "dist": "dist",
-      "web": "https://asbl.github.io/mathe-apps/"
+      "web": "https://asbl.github.io/mathe-apps-sek/"
     }
   },
   "bekannt": {

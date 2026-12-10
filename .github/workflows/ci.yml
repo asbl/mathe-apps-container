@@ -1,7 +1,8 @@
-# Baut die Sammlung mit beiden Engines, führt alle Tests aus und veröffentlicht dist/ (Sek-Engine) auf GitHub Pages.
-# Die Engines und Apps liegen als Submodule vor; die Submodule werden flach geklont (fetch-depth: 1), damit die
-# historische Blob-Größe der Engines nicht mit heruntergeladen wird (siehe README: Klonen).
-name: Bauen, testen, veröffentlichen
+# Testet die Sammlung mit beiden Engines. Veröffentlicht wird nicht hier, sondern in den Engines selbst
+# (jeweils .github/workflows/pages.yml): asbl.github.io/mathe-apps-sek/ und asbl.github.io/mathe-apps-grundschule/.
+# Die Submodule werden flach geklont (fetch-depth: 1), damit die historische Blob-Größe der Engines nicht
+# mit heruntergeladen wird (siehe README: Klonen).
+name: Bauen, testen
 
 on:
   push:
@@ -40,30 +41,5 @@ jobs:
         run: python3 tools/sammlung.py test --engine ${{ matrix.engine }} --e2e
       - name: Größenprüfung (keine großen Dateien einchecken; nur Blobs dieses Repos, keine Submodule)
         run: |
-          git ls-tree -r -l HEAD | head -3 > /dev/null
           git ls-tree -r -l HEAD | awk -F'\t' '{split($1,a," "); if (a[2]=="blob" && a[4]+0>1000000) print a[4]"  "$2}' | tee /tmp/big.txt | head -5
           [ ! -s /tmp/big.txt ] || { echo "Dateien über 1 MB eingecheckt:"; cat /tmp/big.txt; exit 1; }
-      - name: Seite vorbereiten
-        if: matrix.engine == 'sek' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: rm -rf dist/texte
-      - uses: actions/upload-pages-artifact@v3
-        if: matrix.engine == 'sek' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        with:
-          path: dist
-
-  pages:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
