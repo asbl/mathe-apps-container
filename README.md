@@ -55,8 +55,6 @@ Veröffentlicht wird aus den Engines (jeweils `.github/workflows/pages.yml`), ni
   (diese Adresse steht als `web` in `sammlung.json` und landet in Direktlinks und QR-Codes)
 - <https://asbl.github.io/mathe-apps-grundschule/> – Grundschul-Apps, gebaut mit der Grundschul-Engine
 
-Das alte Repository `asbl/mathe-apps` (<https://asbl.github.io/mathe-apps/>) bleibt als Altstand bestehen.
-
 ## Zusammenarbeit mit dem Original (Bingenberger/mathe_lernapps)
 
 Die asbl-Repos (dieser Container, `mathe-apps-apps`, die beiden Engines) sind der gemeinsame Arbeitsort —
@@ -85,7 +83,9 @@ Neue Apps entstehen im apps-Submodul (`asbl/mathe-apps-apps`), siehe dessen READ
 ## Verwendung
 
 - **Materialwerkstatt** (Plugin „uebungen“) liest die Manifeste aus allen Bereichen und die fertigen Dateien aus `dist/`.
-  Den Ordner findet sie über `MATERIAL_LERNAPPS_DIR`, sonst `../mathe-apps` neben dem Werkzeugrepo.
+  Sie findet den Container unter `../mathe-apps-container` oder
+  `../mathe-apps-refactored/mathe-apps-container`. Für andere Pfade `MATERIAL_LERNAPPS_DIR` auf
+  den Container setzen. Vor dem Veröffentlichen `python3 tools/sammlung.py bauen` ausführen.
 - **material.it-teaching.de** bekommt die Dateien aus `dist/` beim Veröffentlichen einer Klasse.
 
 Lizenz: CC0 1.0 wie das Original (Schrift in den Engines: OFL).
