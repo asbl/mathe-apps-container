@@ -38,11 +38,11 @@ jobs:
         env:
           PW_PATH: ${{ github.workspace }}/node_modules/playwright
         run: python3 tools/sammlung.py test --engine ${{ matrix.engine }} --e2e
-      - name: Größenprüfung (keine großen Dateien einchecken)
+      - name: Größenprüfung (keine großen Dateien einchecken; nur Blobs dieses Repos, keine Submodule)
         run: |
-          git ls-files -z | xargs -0 du -b | sort -rn | head -5
-          big=$(git ls-files -z | xargs -0 du -b | awk '$1 > 1000000 {print $2}')
-          [ -z "$big" ] || { echo "Dateien über 1 MB eingecheckt: $big"; exit 1; }
+          git ls-tree -r -l HEAD | head -3 > /dev/null
+          git ls-tree -r -l HEAD | awk -F'\t' '{split($1,a," "); if (a[2]=="blob" && a[4]+0>1000000) print a[4]"  "$2}' | tee /tmp/big.txt | head -5
+          [ ! -s /tmp/big.txt ] || { echo "Dateien über 1 MB eingecheckt:"; cat /tmp/big.txt; exit 1; }
       - name: Seite vorbereiten
         if: matrix.engine == 'sek' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: rm -rf dist/texte
