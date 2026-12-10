@@ -53,6 +53,19 @@ Fertige Dateien: <https://asbl.github.io/mathe-apps/> (Übersicht mit allen Apps
 Beim Umzug der veröffentlichten Adresse: GitHub Pages des alten Repos `asbl/mathe-apps` auf dieses Repository
 umstellen (Settings → Pages) oder das Repo umbenennen – `sammlung.json` trägt die Adresse für Links und QR-Codes.
 
+## Zusammenarbeit mit dem Original (Bingenberger/mathe_lernapps)
+
+Die asbl-Repos (dieser Container, `mathe-apps-apps`, die beiden Engines) sind der gemeinsame Arbeitsort —
+Bingenberger wird als Collaborator eingeladen. `main` ist dort per Branch Protection geschützt
+(Pull Request + Review, CODEOWNERS siehe `.github/CODEOWNERS`).
+
+Wichtig wegen der bereinigten Fork-History: `asbl/mathe-apps-grundschul-engine` hat durch `git filter-repo`
+**keine gemeinsamen Commits** mehr mit `Bingenberger/mathe_lernapps`. PRs zum Original therefore nicht aus dem
+Fork öffnen, sondern: frischen Branch ab `upstream/main` im Original anlegen und die gewünschten Commits
+cherry-picken (`git fetch https://github.com/Bingenberger/mathe_lernapps.git main`, Branch ab FETCH_HEAD,
+`git cherry-pick <sha>` aus der Grundschul-Engine). Umgekehrt bleibt der wöchentliche Abgleich in die
+asbl-Repos eine Einbahnstraße (pin-basiert, siehe unten).
+
 ## Wöchentliche Abgleiche
 
 - **Apps**: `asbl/mathe-apps-apps` holt sich Änderungen des Originals (Bingenberger/mathe_lernapps) per
