@@ -8,9 +8,11 @@ const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const ROOT = path.join(__dirname, '..');
 const katalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'foerderkurs-klasse5.json'), 'utf8'));
 // Apps aus allen Bereichen der Sammlung (sammlung.json)
-const BEREICHE = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'sammlung.json'), 'utf8')).bereiche);
+const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'sammlung.json'), 'utf8'));
+const BEREICHE = Object.keys(CFG.bereiche);
+const APPS = path.join(ROOT, CFG.apps_pfad || '.');   // apps-Submodul
 const manifest = id => {
-  const f = BEREICHE.map(b => path.join(ROOT, b, 'apps', id, 'manifest.json')).find(fs.existsSync);
+  const f = BEREICHE.map(b => path.join(APPS, b, 'apps', id, 'manifest.json')).find(fs.existsSync);
   assert.ok(f, 'App ' + id + ' gibt es in keinem Bereich');
   return JSON.parse(fs.readFileSync(f, 'utf8'));
 };
