@@ -79,10 +79,13 @@ python3 tools/sammlung.py pruefen
 
 ## Nächste Schritte in Abhängigkeitsreihenfolge
 
-1. Engine-PRs zuerst, dann der Container mit angehobenen Pins: (a) Transport, Report, `plot`-Beschreibung und die
-   Haken-Tabelle in `ext.js`, (b) Player mit `erklaerung.modul.json` und den Haken `home`/`feedback`, (c) C8 im
-   Apps-Repo. Erst danach läuft `pruefen` mit den Standard-Pins durch, weil `report.js` und `plot` ihre Beschreibung
-   mitbringen müssen.
+1. **Erledigt:** Engine-PRs zuerst, dann der Container mit angehobenen Pins: (a) Transport, Report,
+   `plot`-Beschreibung und die Haken-Tabelle in `ext.js` (asbl/mathe-apps-sek#1, gemerged), (b) Player mit
+   `erklaerung.modul.json` und den Haken `home`/`feedback` (asbl/mathe-apps-sek#2, gemerged), (c) Erklärungen in
+   12 Apps im Apps-Repo (asbl/mathe-apps-apps#4). Container-PR mit den Pins: asbl/mathe-apps-container#2.
+   Feedback-Knopf „Erklärung ansehen“ rendert inline in der Blasen-Textzeile (`inline: true` in `feedback.js`),
+   damit die Blase nicht höher wird und der Arbeitsbereich bei 1024×768 nicht überläuft. `test` überspringt
+   Browser-Tests von Apps, deren `laufzeit.nutzt`-Module die jeweilige Engine nicht liefert.
 2. Ereigniserfassung und Warteschlange aus dem Material-Adapter in eigene Module auslagern.
    SCORM separat auf dieselben Ereignisse abbilden. Die bestehenden Schülercodes bleiben beim Adapter.
 3. Für separat veröffentlichte Module einzeln wählbare Versionen ergänzen.
