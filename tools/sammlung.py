@@ -230,10 +230,18 @@ def test(eng: dict, app: str | None, e2e: bool, flags: list[str]) -> None:
     run(cmd + (["--web", eng["web"]] if eng.get("web") else []))
     if app or e2e:
         failed = []
+        vorhanden, _, manifeste, _ = pruefen(eng, [])
         for n in names:
             t = APPS / app_bereich(n) / "tests" / f"e2e_{n}.js"
             if not t.exists():
                 print(f"  (kein Browser-Test für {n})")
+                continue
+            manifest = next((m for p, m in manifeste.items() if p.parent.name == n), {})
+            fehlend = sorted(m for m in (manifest.get("laufzeit", {}).get("nutzt") or {}) if m not in vorhanden)
+            if fehlend:
+                # Die App nutzt optionale Module (z. B. erklaerung), die diese Engine nicht liefert –
+                # der Browser-Test der Haupt-Engine (sek) deckt die App ab.
+                print(f"  ({n}: Browser-Test übersprungen, Modul {', '.join(fehlend)} fehlt in Engine {eng['name']})")
                 continue
             r = run(["node", t] + flags, check=False, capture=not app)
             if r.returncode:
