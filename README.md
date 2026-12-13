@@ -9,6 +9,7 @@ apps/                 Submodul asbl/mathe-apps-apps – nur die Apps (grundschul
 engines/grundschule/  Submodul asbl/mathe-apps-grundschule – Engine des Originals (Bingenberger/mathe_lernapps) ohne Apps
 engines/sek/          Submodul asbl/mathe-apps-sek – Grundschul-Engine + Erweiterungen (Klasse 4–10, material.it-teaching.de)
 sammlung.json         Bereiche, Engines, Apps-Pfad, Ausgabe
+laufzeit/             Vertragsschema (Modulbeschreibungen und Haken liegen in den Engines)
 tools/sammlung.py     bauen, testen, Original-Abgleich (delegiert an apps/tools/original.py)
 metadaten/            Zuordnungen, z. B. Förderkurs Klasse 5 → Apps und Übungen
 test.sh               Kurzform für „tools/sammlung.py test“
@@ -41,8 +42,15 @@ cd mathe-apps-container
 ./test.sh c8_punktefeld                # eine App, mit Browser-Test
 ./test.sh --e2e                        # alle Browser-Tests
 python3 tools/sammlung.py bauen        # nur bauen
+python3 tools/sammlung.py pruefen      # alle konfigurierten App/Oberflächen-Paare, ohne Build
+python3 tools/sammlung.py pruefen --engine sek --quelle ../mathe-apps-sek-engine   # andere Engine-Arbeitskopie prüfen
+python3 tools/sammlung.py bauen --engine sek --quelle ../mathe-apps-sek-engine --scorm
+python3 tools/sammlung.py bauen --engine sek --quelle ../mathe-apps-sek-engine --lock dist/laufzeit.lock.json
 python3 tools/sammlung.py original --pruefen   # Abgleich mit dem Original anzeigen (Apps-Submodul)
 ```
+
+Die [Laufzeitverträge](VERTRAEGE.md) werden vor jedem Container-Build geprüft. Die zusätzliche Schemaprüfung
+in der CI benötigt `jsonschema`; der Build selbst bleibt bei der Python-Standardbibliothek.
 
 Gebraucht werden Python 3.10 oder neuer und Node.js. Für die Browser-Tests braucht es dazu Playwright (`PW_PATH`, ggf.
 `CHROME_PATH`, gern in `tests/env.local.sh`). `tools/sammlung.py links` legt in jedem Bereich des apps-Submoduls

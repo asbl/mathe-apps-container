@@ -18,16 +18,15 @@
   },
   "engines": {
     "grundschule": {
+      "oberflaeche": "grundschule",
       "pfad": "engines/grundschule",
       "dist": "build/grundschule"
     },
     "sek": {
+      "oberflaeche": "sekundarstufe",
       "pfad": "engines/sek",
       "dist": "dist",
       "web": "https://asbl.github.io/mathe-apps-sek/"
     }
-  },
-  "bekannt": {
-    "f6_lage_wege_muster": "Layoutprüfung „forscher_perspektive“ bei 1024×768 auf dem CI-Rechner knapp zu hoch (572 > 550 px), lokal grün; Ursache vermutlich Schriftmetrik des Runners. Nur in der CI (Umgebungsvariable CI) als Warnung gewertet."
   }
 }
