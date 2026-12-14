@@ -57,6 +57,10 @@
         },
         "hooks": {
           "$ref": "#/$defs/stufen"
+        },
+        "platzKB": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
