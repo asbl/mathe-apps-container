@@ -3,6 +3,12 @@
 Nur Python-Standardbibliothek.
 
     python3 tools/sammlung.py bauen  [--engine sek] [app …] [--scorm]   Apps der Engine bauen (ohne App: alle, mit Übersicht)
+    python3 tools/sammlung.py pruefen [--engine sek]                    Laufzeitverträge ohne Build prüfen
+    python3 tools/sammlung.py bauen --engine NAME --pages PFAD --web URL --scorm
+                                                                        Pages aus dem angegebenen Engine-Checkout
+    python3 tools/sammlung.py bauen|test|pruefen --engine NAME --quelle PFAD
+                                                                        Andere Arbeitskopie der Engine mit den Apps der Sammlung
+                                                                        verwenden (Ausgabe dort, Verknüpfungen nur während test)
     python3 tools/sammlung.py links  [--engine sek]                     core/ und dist/ je Bereich auf die Engine zeigen lassen
     python3 tools/sammlung.py test   [--engine sek] [app] [--e2e] [--webkit] [--shots]
                                                                         bauen, Aufgabentests, Metadaten, Netzprüfung, Browser-Tests
@@ -14,9 +20,17 @@ sonst die erste überhaupt.
 """
 import json
 import os
+import re
 import subprocess
 import sys
+import contextlib
+import tempfile
 from pathlib import Path
+
+if __package__:
+    from . import vertraege
+else:
+    import vertraege
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "sammlung.json").read_text(encoding="utf-8"))
@@ -39,12 +53,17 @@ def default_engine() -> str:
     return next((n for n, e in engines.items() if e.get("web")), next(iter(engines)))
 
 
-def engine(name: str) -> dict:
+def engine(name: str, quelle: str | None = None, pages: bool = False) -> dict:
     if name not in CFG["engines"]:
         fail(f"Engine {name!r} unbekannt (sammlung.json: {', '.join(CFG['engines'])})")
     e = dict(CFG["engines"][name])
     e["name"], e["pfad"], e["dist"] = name, ROOT / e["pfad"], ROOT / e["dist"]
-    if not (e["pfad"] / "build.py").exists():
+    if quelle:
+        checkout = Path(quelle).resolve()
+        if not (checkout / 'build.py').is_file():
+            fail(f'{checkout}: kein Engine-Checkout')
+        return dict(e, pfad=checkout, dist=checkout / 'dist', quelle=not pages, pages=pages)
+    if not (e["pfad"] / "build.py").is_file():
         fail(f"{e['pfad']} fehlt – git submodule update --init")
     return e
 
@@ -64,7 +83,7 @@ def app_bereich(app: str) -> str:
 def take(argv: list[str], key: str, default=None):
     if key in argv:
         i = argv.index(key)
-        if i + 1 >= len(argv):
+        if argv.count(key) != 1 or i + 1 >= len(argv) or not argv[i + 1] or argv[i + 1].startswith('--'):
             fail(f"{key} braucht einen Wert")
         val = argv[i + 1]
         del argv[i:i + 2]
@@ -98,17 +117,95 @@ def vorschau(eng: dict) -> None:
             (out / f.name).write_bytes(f.read_bytes())
 
 
+def app_ordner(eng):
+    ordner = [APPS / bereich / 'apps' for bereich in bereiche(eng['name'])]
+    if eng.get('pages'):
+        ordner.append(eng['pfad'] / 'apps')
+    return ordner
+
+
+def pruefen(eng: dict, apps: list[str]):
+    profil = eng['oberflaeche']
+    ort = profil
+    try:
+        vorhanden = vertraege.module(eng['pfad'] / 'core')
+        komponenten = vertraege.komponenten(eng['pfad'] / 'core')
+        plaene, manifeste, geaendert = {}, {}, set()
+        for ordner in app_ordner(eng):
+            if not ordner.is_dir():
+                fail(f'{ordner} fehlt – git submodule update --init apps')
+            for pfad in sorted(ordner.glob('*/manifest.json')):
+                if apps and pfad.parent.name not in apps:
+                    continue
+                ort = f'{profil}/{pfad.parent.name}'
+                original = vertraege.lesen(pfad)
+                manifest, plan, warnungen = vertraege.aufloesen(original, vorhanden, komponenten)
+                datei = manifest.get('file')
+                if not isinstance(datei, str) or not re.fullmatch(r'[a-z0-9][a-z0-9._-]*\.html', datei):
+                    fail(f'{ort}: ungültiger HTML-Dateiname')
+                if pfad.parent.name in plaene:
+                    fail(f'{ort}: doppelter App-Ordner')
+                plaene[pfad.parent.name] = plan
+                manifeste[pfad] = manifest
+                if manifest != original:
+                    geaendert.add(pfad)
+                for warnung in warnungen:
+                    print(f'WARNUNG: {ort}: optional fehlt {warnung}', file=sys.stderr)
+        if not plaene or set(apps) - plaene.keys():
+            fail(f'{profil}: keine passenden Apps für {sorted(set(apps) - plaene.keys())}')
+        print(f'{profil}: {len(plaene)} Apps geprüft. Module: {", ".join(vorhanden) or "–"}')
+        return vorhanden, plaene, manifeste, geaendert
+    except (OSError, ValueError, KeyError) as fehler:
+        fail(f'{ort}: {fehler}')
+
+
+def build_ordner(ordner, ziel, manifeste, geaendert):
+    if not any(pfad.parent.parent == ordner for pfad in geaendert):
+        return ordner
+    ziel.mkdir()
+    for app in ordner.iterdir():
+        pfad = app / 'manifest.json'
+        if pfad not in geaendert:
+            (ziel / app.name).symlink_to(app)
+            continue
+        kopie = ziel / app.name
+        kopie.mkdir()
+        for quelle in app.iterdir():
+            if quelle != pfad:
+                (kopie / quelle.name).symlink_to(quelle)
+        (kopie / pfad.name).write_text(json.dumps(manifeste[pfad], ensure_ascii=False), encoding='utf-8')
+    return ziel
+
+
 def bauen(eng: dict, apps: list[str], scorm: bool) -> None:
+    katalog, plaene, manifeste, geaendert = pruefen(eng, apps)
+    core = eng['pfad'] / 'core'
+    lock = vertraege.lockdatei(eng['oberflaeche'], core, katalog, plaene)
+    if eng.get('lock'):
+        try:
+            if vertraege.lesen(eng['lock']) != lock:
+                fail('Modulplan oder Prüfsummen weichen von der Lockdatei ab')
+        except (OSError, ValueError) as fehler:
+            fail(f'Lockdatei: {fehler}')
     vorschau(eng)
     cmd = [sys.executable, eng["pfad"] / "build.py"]
-    for b in bereiche(eng["name"]):
-        cmd += ["--apps", APPS / b / "apps"]
-    cmd += ["--dist", eng["dist"]] + (["--web", eng["web"]] if eng.get("web") else [])
-    cmd += apps or ["--all"]
-    if scorm:
-        cmd.append("--scorm")
-    run(cmd)
-    links(eng)
+    with tempfile.TemporaryDirectory() as temp:
+        for index, ordner in enumerate(app_ordner(eng)):
+            cmd += ['--apps', build_ordner(ordner, Path(temp) / str(index), manifeste, geaendert)]
+        cmd += ["--dist", eng["dist"]] + (["--web", eng["web"]] if eng.get("web") else [])
+        cmd += apps or ["--all"]
+        if scorm:
+            cmd.append("--scorm")
+        run(cmd)
+    try:
+        for pfad, manifest in manifeste.items():
+            vertraege.pruefe_ausgabe(core, eng['dist'], manifest['file'], plaene[pfad.parent.name], katalog, scorm)
+    except (OSError, ValueError, KeyError) as fehler:
+        fail(str(fehler))
+    if not apps:
+        (eng['dist'] / 'laufzeit.lock.json').write_text(json.dumps(lock, sort_keys=True, indent=2) + '\n', encoding='utf-8')
+    if not eng.get('pages') and not eng.get('quelle'):       # fremde Arbeitskopie: Verknüpfungen nicht verbiegen
+        links(eng)
 
 
 # ---------------------------------------------------------------------------------------------------- testen
@@ -133,16 +230,21 @@ def test(eng: dict, app: str | None, e2e: bool, flags: list[str]) -> None:
     run(cmd + (["--web", eng["web"]] if eng.get("web") else []))
     if app or e2e:
         failed = []
+        vorhanden, _, manifeste, _ = pruefen(eng, [])
         for n in names:
             t = APPS / app_bereich(n) / "tests" / f"e2e_{n}.js"
             if not t.exists():
                 print(f"  (kein Browser-Test für {n})")
                 continue
+            manifest = next((m for p, m in manifeste.items() if p.parent.name == n), {})
+            fehlend = sorted(m for m in (manifest.get("laufzeit", {}).get("nutzt") or {}) if m not in vorhanden)
+            if fehlend:
+                # Die App nutzt optionale Module (z. B. erklaerung), die diese Engine nicht liefert –
+                # der Browser-Test der Haupt-Engine (sek) deckt die App ab.
+                print(f"  ({n}: Browser-Test übersprungen, Modul {', '.join(fehlend)} fehlt in Engine {eng['name']})")
+                continue
             r = run(["node", t] + flags, check=False, capture=not app)
-            if r.returncode and n in CFG.get("bekannt", {}) and os.environ.get("CI"):
-                print(f"  ! {n}: bekannter Fehler in der CI – {CFG['bekannt'][n]}")
-                print("\n".join(l for l in (r.stdout or "").splitlines() if "✘" in l))
-            elif r.returncode:
+            if r.returncode:
                 failed.append(n)
                 if not app:
                     print(f"  ✘ {n}\n{(r.stdout + r.stderr)[-2500:]}")
@@ -164,21 +266,73 @@ def original(argv: list[str]) -> int:
     return r.returncode
 
 
+@contextlib.contextmanager
+def vorlaeufig_verknuepft(neu: dict):
+    """Auch nach einem abgebrochenen Test den tatsächlichen Ausgangszustand wiederherstellen."""
+    vorher = {}
+    for bereich in bereiche(neu['name']):
+        for name in ('core', 'assets', 'dist'):
+            link = APPS / bereich / name
+            if link.exists() and not link.is_symlink():
+                fail(f'{link} ist keine Verknüpfung')
+            vorher[link] = os.readlink(link) if link.is_symlink() else None
+    try:
+        links(neu)
+        yield
+    finally:
+        for link, ziel in vorher.items():
+            if link.is_symlink():
+                link.unlink()
+            if ziel is not None:
+                link.symlink_to(ziel, target_is_directory=True)
+
+
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("bauen", "links", "test", "original"):
+    if not argv or argv[0] not in ("bauen", "links", "test", "original", "pruefen"):
         print(__doc__)
         return 1
     cmd, argv = argv[0], argv[1:]
     if cmd == "original":
         return original(argv)
-    eng = engine(take(argv, "--engine", default_engine()))
+    auswahl = take(argv, "--engine")
+    quelle = take(argv, '--quelle')
+    if cmd == 'pruefen':
+        if argv:
+            fail('pruefen akzeptiert nur --engine NAME [--quelle PFAD]')
+        if quelle and not auswahl:
+            fail('pruefen --quelle braucht --engine NAME')
+        for name in [auswahl] if auswahl else CFG['engines']:
+            pruefen(engine(name, quelle), [])
+        return 0
+    pages = take(argv, '--pages') if cmd == 'bauen' else None
+    eng = engine(auswahl or default_engine(), quelle or pages, pages=bool(pages))
     if cmd == "links":
+        if argv or quelle:
+            fail('links akzeptiert nur --engine NAME')
         links(eng)
     elif cmd == "bauen":
+        web = take(argv, '--web')
+        lock = take(argv, '--lock')
+        unbekannt = [arg for arg in argv if arg.startswith('--') and arg != '--scorm']
+        if unbekannt:
+            fail('Unbekannte Optionen: ' + ', '.join(unbekannt))
+        if lock:
+            eng['lock'] = Path(lock).resolve()
+        if pages and (quelle or not web):
+            fail('--pages braucht --web URL und ist nicht mit --quelle kombinierbar')
+        if web:
+            eng['web'] = web
         bauen(eng, [a for a in argv if not a.startswith("--")], "--scorm" in argv)
     else:
+        unbekannt = [arg for arg in argv if arg.startswith('-') and arg not in ('--webkit', '--shots', '--e2e')]
+        if unbekannt:
+            fail('Unbekannte Optionen: ' + ', '.join(unbekannt))
         apps = [a for a in argv if not a.startswith("--")]
-        test(eng, apps[0] if apps else None, "--e2e" in argv, [a for a in argv if a in ("--webkit", "--shots")])
+        if len(apps) > 1:
+            fail('test akzeptiert höchstens eine App; ohne App wird die gesamte Sammlung geprüft')
+        args = (eng, apps[0] if apps else None, "--e2e" in argv, [a for a in argv if a in ("--webkit", "--shots")])
+        with vorlaeufig_verknuepft(eng):
+            test(*args)
     return 0
 
 
