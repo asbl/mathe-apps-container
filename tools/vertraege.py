@@ -76,8 +76,11 @@ def entdecke(core):
             modul = lesen(beschreibung)
             if not isinstance(modul, dict) or type(modul.get('stufe')) is not int or modul['stufe'] < 1:
                 raise ValueError(f'{beschreibung.name}: stufe (ganze Zahl ab 1) erwartet')
-            if modul.keys() - {'stufe', 'dateien', 'hooks', 'braucht'} or 'hooks' not in modul:
+            if modul.keys() - {'stufe', 'dateien', 'hooks', 'braucht', 'platzKB'} or 'hooks' not in modul:
                 raise ValueError(f'{beschreibung.name}: unbekannte Felder oder hooks fehlt')
+            platz = modul.get('platzKB')
+            if platz is not None and (type(platz) is not int or platz < 0):
+                raise ValueError(f'{beschreibung.name}: platzKB (ganze Zahl ab 0) erwartet – Größenkontingent für dist, siehe check_dist.py der Engine')
             basis = f'{ordner}/{name}'
             dateien = modul.get('dateien')
             if (not isinstance(dateien, list) or basis + '.js' not in dateien
