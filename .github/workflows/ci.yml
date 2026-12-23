@@ -37,7 +37,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_vertraege.py'
       - name: Playwright (Chromium)
         run: |
-          npm install --no-save --no-package-lock playwright@1.58
+          npm install --no-save --no-package-lock playwright@1.66.1
           npx playwright install --with-deps chromium
           sudo apt-get install -y -q fonts-dejavu-core fonts-noto-core > /dev/null
       - name: Bauen und alle Tests (Engine ${{ matrix.engine }})
