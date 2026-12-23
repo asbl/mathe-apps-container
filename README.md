@@ -11,7 +11,8 @@ engines/sek/          Submodul asbl/mathe-apps-sek – Grundschul-Engine + Erwei
 sammlung.json         Bereiche, Engines, Apps-Pfad, Ausgabe
 laufzeit/             Vertragsschema (Modulbeschreibungen und Haken liegen in den Engines)
 tools/sammlung.py     bauen, testen, Original-Abgleich (delegiert an apps/tools/original.py)
-metadaten/            Zuordnungen: Förderkurs Klasse 5, Mathewettbewerb (metadaten/mathewettbewerb.md) → Apps und Übungen
+metadaten/            Zuordnungen: Förderkurs Klasse 5, Mathewettbewerb (metadaten/mathewettbewerb.md),
+                      Lernweg „Gleichungen lösen“ (metadaten/gleichungen.json) → Apps und Übungen
 test.sh               Kurzform für „tools/sammlung.py test“
 ```
 
