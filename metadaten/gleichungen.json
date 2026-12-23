@@ -1,0 +1,32 @@
+{
+  "id": "gleichungen",
+  "titel": "Gleichungen lösen",
+  "stand": "2026-12-23",
+  "hinweis": "Übungen zu den Aspekten des Lösens von Gleichungen, Klasse 7 bis 10. Gepflegt, nicht abgeleitet. „gruppen“ nennt je Schritt des Lernwegs die passenden App-Stufen.",
+  "gruppen": {
+    "1": "Verstehen: Waage und Probe",
+    "2": "Umformen",
+    "3": "Klammern, Brüche, besondere Fälle",
+    "4": "Rechenwege prüfen",
+    "5": "Vom Text zur Gleichung"
+  },
+  "themen": {
+    "aufstellen": "Gleichungen aufstellen",
+    "loesung": "Probe und Lösung",
+    "pruefen": "Fehler finden",
+    "sonderfaelle": "Lösbarkeit",
+    "umformen": "Äquivalenzumformungen",
+    "vorstellung": "Waagemodell"
+  },
+  "kompetenzen": [
+    {"id": "waage", "titel": "Ich kann eine Gleichung als Waage deuten.", "app": "s20_gleichungen_umformen", "modus": "waage", "themen": ["vorstellung"], "gruppen": {"1": [1, 3]}},
+    {"id": "probe", "titel": "Ich kann mit einer Probe entscheiden, ob eine Zahl eine Lösung ist.", "app": "s20_gleichungen_umformen", "modus": "probe", "themen": ["loesung"], "gruppen": {"1": [1, 2, 3, 4]}},
+    {"id": "rueckwaerts", "titel": "Ich kann aus dem Wert eines Terms die Zahl für x bestimmen.", "app": "s6_terme", "modus": "rueckwaerts", "themen": ["loesung"], "gruppen": {"1": [1, 2, 3]}},
+    {"id": "entdecken", "titel": "Ich kann erklären, was beim Umformen auf beiden Seiten passiert.", "app": "s20_gleichungen_umformen", "modus": "entdecken", "themen": ["umformen", "sonderfaelle"], "gruppen": {"2": [1, 2, 3], "3": [4, 5, 6]}},
+    {"id": "ueben", "titel": "Ich kann lineare Gleichungen Schritt für Schritt lösen.", "app": "s20_gleichungen_umformen", "modus": "ueben", "themen": ["umformen", "sonderfaelle"], "gruppen": {"2": [1, 2, 3], "3": [4, 5, 6]}},
+    {"id": "aequivalent", "titel": "Ich kann gleichwertige Gleichungen erkennen.", "app": "s16_gleichungen", "modus": "aequivalent", "themen": ["umformen"], "gruppen": {"4": [1, 2]}},
+    {"id": "fehler", "titel": "Ich kann Fehler in einem Rechenweg finden und verbessern.", "app": "s20_gleichungen_umformen", "modus": "fehler", "themen": ["pruefen"], "gruppen": {"4": [1, 2, 3, 4, 5]}},
+    {"id": "terme-aufstellen", "titel": "Ich kann zu einem Text den passenden Term finden.", "app": "s6_terme", "modus": "aufstellen", "themen": ["aufstellen"], "gruppen": {"5": [2]}},
+    {"id": "aufstellen", "titel": "Ich kann zu einem Text eine Gleichung aufstellen und lösen.", "app": "s20_gleichungen_umformen", "modus": "aufstellen", "themen": ["aufstellen"], "gruppen": {"5": [1, 2, 3, 4]}}
+  ]
+}
