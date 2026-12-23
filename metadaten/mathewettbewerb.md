@@ -15,6 +15,11 @@ Grundlage sind die Pflichtaufgaben der 1. Runde 2006/07 bis 2026/27, Gruppen A, 
 
 Ein Beleg heißt: Das Thema kam vor. Er heißt nicht, dass jede Teilaufgabe geübt wird. Die Belege sind von Hand zugeordnet.
 
+## Probe-Pflichtteil
+
+`s12_probe` stellt acht gemischte Aufgaben je Gruppe, mit Hilfe (Training) oder ohne (Probe mit Auswertung am Ende). Die Themen sind nach ihrer
+Häufigkeit in den Klausuren gewichtet. Der Test prüft, dass nur Übungen vorkommen, die der Gruppe zugeordnet und belegt sind.
+
 ## Übungen zusammenstellen
 
 `inv appkatalog` in `online-material` liest diese Datei. In Classroom filtert „Sammlung“ nach dem Wettbewerb oder einer Gruppe, dazu passen

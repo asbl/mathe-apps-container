@@ -14,6 +14,7 @@
     "einheiten": "Einheiten",
     "flaechen-koerper": "Flächen und Körper",
     "folgen": "Folgen",
+    "gemischt": "Gemischte Aufgaben",
     "geometrie-koordinatensystem": "Geometrie im Koordinatensystem",
     "geometrische-anteile": "Geometrische Anteile",
     "geometrische-terme": "Geometrische Terme",
@@ -518,6 +519,24 @@
       "themen": ["flaechen-koerper"],
       "gruppen": {"C": [1, 2]},
       "belege": {"C": ["2019/8"]}
+    },
+    {
+      "id": "s12-training",
+      "titel": "Ich kann in gemischten Aufgaben das passende Verfahren finden.",
+      "app": "s12_probe",
+      "modus": "training",
+      "themen": ["gemischt"],
+      "gruppen": {"A": [3], "B": [2], "C": [1]},
+      "belege": {}
+    },
+    {
+      "id": "s12-probe",
+      "titel": "Ich kann einen gemischten Pflichtteil ohne Hilfe bearbeiten.",
+      "app": "s12_probe",
+      "modus": "probe",
+      "themen": ["gemischt"],
+      "gruppen": {"A": [3], "B": [2], "C": [1]},
+      "belege": {}
     }
   ],
   "ohne_uebung": {"A": ["2021/1", "2016/6"], "B": ["2015/4", "2012/6", "2010/1", "2009/3", "2007/4"], "C": ["2022/5", "2020/8", "2019/5", "2017/4", "2015/5", "2014/6", "2014/7", "2013/6", "2011/6", "2010/6", "2009/1", "2007/1", "2007/4"]}

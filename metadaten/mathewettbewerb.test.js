@@ -42,4 +42,13 @@ test('Belege: jede Pflichtaufgabe ist belegt oder als offen genannt', () => {
   for (const k of S.kompetenzen) for (const [g, l] of Object.entries(k.belege)) { assert.ok(k.gruppen[g], `${k.id}: Beleg für ${g} ohne Gruppe`); for (const b of l) { assert.match(b, /^20\d\d\/[1-8]$/); da[g].add(b); } }
   for (const g of GR) for (let j = VON; j <= BIS; j++) for (let p = 1; p <= 8; p++) assert.notStrictEqual(da[g].has(j + '/' + p), S.ohne_uebung[g].includes(j + '/' + p), `${g} ${j}/${p}`);
 });
+test('Bauplan der Probe: nur Übungen, die der Gruppe zugeordnet und belegt sind', () => {
+  require(path.join(APPS, 'sek', 'apps', 's12_probe', 'data.js'));
+  for (const [nr, plan] of Object.entries(globalThis.PROBE_PLAN)) {
+    const g = 'CBA'[nr - 1];
+    for (const [, , formen] of plan.plaetze.flat()) {
+      for (const [app, modus] of formen) { const k = S.kompetenzen.find(x => x.app === app && x.modus === modus); assert.ok(k && k.gruppen[g] && k.gruppen[g].includes(plan.stufe), `Gruppe ${g}: ${app}.${modus} Stufe ${plan.stufe} ist nicht zugeordnet`); assert.ok((k.belege[g] || []).length, `Gruppe ${g}: ${app}.${modus} ohne Beleg`); }
+    }
+  }
+});
 console.log(`\n${n} Tests bestanden (Mathewettbewerb-Zuordnung).`);
