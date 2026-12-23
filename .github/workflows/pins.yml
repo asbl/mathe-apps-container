@@ -36,6 +36,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git push -f origin submodule-update
-          gh pr view submodule-update >/dev/null 2>&1 || gh pr create --base main --head submodule-update \
+          # „gh pr view“ findet auch bereits gemergte PRs dieses Zweigs, daher gezielt nach offenen fragen
+          offen=$(gh pr list --head submodule-update --state open --json number --jq length)
+          [ "$offen" != "0" ] || gh pr create --base main --head submodule-update \
             --title "Submodule anheben (apps, engines)" \
             --body "Automatisch nach den wöchentlichen Abgleichen. Vor dem Mergen die CI laufen lassen (Actions → Bauen, testen, veröffentlichen → Run workflow auf diesem Zweig)."
