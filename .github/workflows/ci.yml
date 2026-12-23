@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [grundschule, sek]
-    runs-on: ubuntu-24.04      # Playwright 1.58 unterstützt ubuntu-latest (26.04) noch nicht
+    runs-on: ubuntu-24.04      # feste Version, damit sich die Testumgebung nicht von selbst ändert
     steps:
       - uses: actions/checkout@v4
         with:
