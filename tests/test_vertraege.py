@@ -89,10 +89,13 @@ class Vertraege(unittest.TestCase):
             for falsch in [[], {**modul, 'hook': {}}, {**modul, 'dateien': 'erweiterungen/a.js'},
                            {**modul, 'dateien': ['erweiterungen/a.js', '../fremd.js']},
                            {**modul, 'dateien': ['erweiterungen/a.js', 'erweiterungen/a.js']},
-                           {**modul, 'dateien': ['components/a.js']}, {**modul, 'dateien': ['erweiterungen/b.js']}]:
+                           {**modul, 'dateien': ['components/a.js']}, {**modul, 'dateien': ['erweiterungen/b.js']},
+                           {**modul, 'platzKB': -1}, {**modul, 'platzKB': '400'}, {**modul, 'platzKB': True}]:
                 pfad.write_text(json.dumps(falsch))
                 with self.assertRaises(ValueError):
                     vertraege.entdecke(core)
+            pfad.write_text(json.dumps({**modul, 'platzKB': 400}))
+            self.assertEqual(vertraege.entdecke(core)['a']['platzKB'], 400)
             pfad.write_text(json.dumps(modul))
             (core / 'components/a.modul.json').write_text(json.dumps({**modul, 'dateien': ['components/a.js']}))
             with self.assertRaisesRegex(ValueError, 'doppelt'):
