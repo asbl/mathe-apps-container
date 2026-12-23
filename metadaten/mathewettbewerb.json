@@ -1,0 +1,524 @@
+{
+  "id": "mathewettbewerb",
+  "titel": "Mathewettbewerb",
+  "teil": "P",
+  "stand": "2026-12-23",
+  "quelle": {"name": "Mathematik-Wettbewerb des Landes Hessen", "url": "https://www.mathematik-wettbewerb.de", "jahrgaenge": [2006, 2026], "umfang": "Pflichtaufgaben der 1. Runde, Gruppen A, B und C"},
+  "hinweis": "Zuordnung der Lernapps zum Pflichtteil. Gepflegt, nicht abgeleitet. „gruppen“ nennt je Wettbewerbsgruppe die passenden App-Stufen. „belege“ nennt Schuljahr/Aufgabennummer als Nachweis, dass das Thema vorkam (2026/1 = Schuljahr 2026/27, Aufgabe P1). Aufgabentexte und Zeichnungen des Wettbewerbs sind nicht enthalten.",
+  "gruppen": {"A": "Gymnasialbereich", "B": "Realschulbereich", "C": "Hauptschulbereich"},
+  "themen": {
+    "anteile": "Anteile",
+    "antiproportionale-zuordnungen": "Antiproportionale Zuordnungen",
+    "diagramme": "Diagramme",
+    "dreieckskonstruktion": "Dreieckskonstruktion",
+    "einheiten": "Einheiten",
+    "flaechen-koerper": "Flächen und Körper",
+    "folgen": "Folgen",
+    "geometrie-koordinatensystem": "Geometrie im Koordinatensystem",
+    "geometrische-anteile": "Geometrische Anteile",
+    "geometrische-terme": "Geometrische Terme",
+    "gleichungen": "Gleichungen",
+    "gleichungen-terme": "Gleichungen und Terme",
+    "proportionale-zuordnungen": "Proportionale Zuordnungen",
+    "prozentrechnung": "Prozentrechnung",
+    "runden": "Runden",
+    "statistik": "Statistik",
+    "symmetrie": "Symmetrie",
+    "teilbarkeit": "Teilbarkeit",
+    "terme-variablen": "Terme mit Variablen",
+    "terme-zahlen": "Terme mit Zahlen",
+    "wahrscheinlichkeit": "Wahrscheinlichkeitsrechnung",
+    "winkel-figuren": "Winkel in Figuren",
+    "zeit": "Zeitpläne und Zeitspannen",
+    "zuordnungen": "Zuordnungen"
+  },
+  "kompetenzen": [
+    {
+      "id": "s1-dezimal",
+      "titel": "Ich kann mit Dezimalzahlen schriftlich oder im Kopf rechnen.",
+      "app": "s1_rechnen",
+      "modus": "dezimal",
+      "themen": ["terme-zahlen"],
+      "gruppen": {"C": [1], "B": [2], "A": [3]},
+      "belege": {"C": ["2026/1", "2025/1", "2024/1", "2023/1", "2022/1", "2021/1", "2020/1", "2018/1", "2016/2", "2015/1", "2014/1", "2013/1", "2012/1", "2011/1", "2009/2"], "B": ["2026/1", "2025/1", "2024/1", "2021/1", "2016/1", "2013/1", "2012/1", "2006/1"], "A": ["2009/1"]}
+    },
+    {
+      "id": "s1-vorrang",
+      "titel": "Ich kann Klammern und Punkt-vor-Strich richtig anwenden.",
+      "app": "s1_rechnen",
+      "modus": "vorrang",
+      "themen": ["terme-zahlen"],
+      "gruppen": {"C": [1], "B": [2], "A": [3]},
+      "belege": {"C": ["2022/1", "2021/1", "2019/1", "2016/2", "2012/1", "2009/2", "2006/1"], "B": ["2025/1", "2022/1", "2021/1", "2018/1", "2009/1", "2008/1"], "A": ["2026/1", "2017/1", "2012/1", "2006/1"]}
+    },
+    {
+      "id": "s1-negativ",
+      "titel": "Ich kann mit negativen Zahlen in allen Grundrechenarten rechnen.",
+      "app": "s1_rechnen",
+      "modus": "negativ",
+      "themen": ["terme-zahlen"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [3]},
+      "belege": {"C": ["2025/1", "2024/1", "2022/7", "2019/1", "2017/1", "2010/1", "2008/4"], "B": ["2025/1", "2024/1", "2020/1", "2014/1", "2007/1"], "A": ["2017/1", "2012/1", "2006/1"]}
+    },
+    {
+      "id": "s1-brueche",
+      "titel": "Ich kann Brüche addieren, subtrahieren, multiplizieren und dividieren.",
+      "app": "s1_rechnen",
+      "modus": "brueche",
+      "themen": ["terme-zahlen"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [3]},
+      "belege": {"B": ["2022/1", "2021/1", "2020/1", "2018/1", "2017/1", "2013/1", "2006/1"], "A": ["2024/1", "2022/1", "2020/1", "2019/3", "2015/1", "2013/1", "2009/1"], "C": ["2023/2", "2018/1", "2008/1", "2006/1"]}
+    },
+    {
+      "id": "s1-vergleich",
+      "titel": "Ich kann Brüche und Dezimalzahlen der Größe nach vergleichen.",
+      "app": "s1_rechnen",
+      "modus": "vergleich",
+      "themen": ["terme-zahlen"],
+      "gruppen": {"C": [1], "B": [2, 3]},
+      "belege": {"C": ["2015/2"], "B": ["2019/1", "2015/1"]}
+    },
+    {
+      "id": "s1-komma",
+      "titel": "Ich kann aus einer bekannten Rechnung das Komma im Ergebnis bestimmen.",
+      "app": "s1_rechnen",
+      "modus": "komma",
+      "themen": ["terme-zahlen"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2026/5"]}
+    },
+    {
+      "id": "s2-bruchteil",
+      "titel": "Ich kann Bruchteile von Größen berechnen und vom Teil auf das Ganze schließen.",
+      "app": "s2_prozent",
+      "modus": "bruchteil",
+      "themen": ["anteile"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [3]},
+      "belege": {"C": ["2008/1"], "B": ["2022/4"], "A": ["2020/3", "2019/7"]}
+    },
+    {
+      "id": "s2-anteil",
+      "titel": "Ich kann Anteile einer Figur als Bruch und in Prozent angeben.",
+      "app": "s2_prozent",
+      "modus": "anteil",
+      "themen": ["geometrische-anteile", "anteile"],
+      "gruppen": {"C": [1, 2, 3], "B": [2, 3], "A": [2]},
+      "belege": {"C": ["2026/4", "2025/3", "2024/3", "2023/4", "2021/3", "2020/3", "2018/3", "2016/7", "2014/3", "2012/2", "2011/2", "2007/2"], "B": ["2024/8", "2019/3", "2011/7", "2010/6", "2006/6"], "A": ["2013/3", "2008/2"]}
+    },
+    {
+      "id": "s2-prozentwert",
+      "titel": "Ich kann den Prozentwert und einen veränderten Preis berechnen.",
+      "app": "s2_prozent",
+      "modus": "prozentwert",
+      "themen": ["prozentrechnung"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [2, 3]},
+      "belege": {"C": ["2025/4", "2024/4", "2022/4", "2018/4", "2016/3", "2015/4", "2012/3", "2011/3", "2009/7", "2008/6", "2006/3"], "B": ["2026/5", "2025/5", "2024/2", "2023/5", "2022/3", "2021/4", "2020/3", "2019/2", "2018/3", "2017/4", "2015/5", "2014/4", "2013/5", "2011/3", "2010/4"], "A": ["2023/2", "2022/2", "2022/3", "2020/2", "2019/1", "2017/3", "2016/2", "2014/2", "2013/2", "2009/2", "2007/1", "2006/3"]}
+    },
+    {
+      "id": "s2-prozentsatz",
+      "titel": "Ich kann den Prozentsatz berechnen und erkenne, welcher Wert 100 % ist.",
+      "app": "s2_prozent",
+      "modus": "prozentsatz",
+      "themen": ["prozentrechnung"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [2, 3]},
+      "belege": {"C": ["2021/4", "2019/4", "2017/3", "2011/3", "2010/3", "2008/6", "2006/6"], "B": ["2012/8", "2008/5", "2006/8"], "A": ["2026/2", "2025/2", "2024/2", "2022/3", "2021/2", "2020/3", "2018/2", "2017/2", "2015/4", "2014/2", "2013/2", "2012/2", "2011/2", "2010/2", "2009/2", "2008/3", "2007/1"]}
+    },
+    {
+      "id": "s2-grundwert",
+      "titel": "Ich kann den Grundwert berechnen, auch nach einer Preisänderung.",
+      "app": "s2_prozent",
+      "modus": "grundwert",
+      "themen": ["prozentrechnung"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [2, 3]},
+      "belege": {"C": ["2014/4", "2013/3", "2011/3", "2008/6"], "B": ["2016/4", "2009/6", "2007/5"], "A": ["2024/2", "2023/2", "2020/2", "2019/1", "2016/3", "2011/2", "2010/2", "2009/3", "2007/1", "2007/3", "2006/4"]}
+    },
+    {
+      "id": "s3-proportional",
+      "titel": "Ich kann proportionale Zuordnungen mit dem Dreisatz berechnen.",
+      "app": "s3_zuordnungen",
+      "modus": "proportional",
+      "themen": ["proportionale-zuordnungen"],
+      "gruppen": {"C": [1, 2], "B": [1, 2], "A": [2, 3]},
+      "belege": {"C": ["2026/3", "2025/5", "2024/5", "2023/5", "2021/5", "2020/4", "2018/5", "2017/2", "2016/5", "2014/2", "2011/5", "2009/5", "2008/3", "2007/8", "2006/2"], "B": ["2026/2", "2025/2", "2023/6", "2022/2", "2021/2", "2020/7", "2018/2", "2017/6", "2013/7", "2012/3", "2011/8", "2010/3", "2008/3", "2006/3", "2006/7"], "A": ["2023/1", "2022/4", "2019/2", "2018/3", "2014/1", "2013/7", "2011/1", "2009/5", "2007/5"]}
+    },
+    {
+      "id": "s3-antiproportional",
+      "titel": "Ich kann antiproportionale Zuordnungen berechnen.",
+      "app": "s3_zuordnungen",
+      "modus": "antiproportional",
+      "themen": ["antiproportionale-zuordnungen"],
+      "gruppen": {"C": [2], "B": [2], "A": [2, 3]},
+      "belege": {"C": ["2012/4"], "B": ["2019/4", "2015/6", "2007/3"], "A": ["2026/7", "2025/3", "2023/7", "2021/7", "2020/7", "2017/7", "2015/3", "2014/6", "2012/7", "2011/5", "2010/6", "2008/1", "2006/5"]}
+    },
+    {
+      "id": "s3-tabelle",
+      "titel": "Ich kann fehlende Werte in Zuordnungstabellen bestimmen.",
+      "app": "s3_zuordnungen",
+      "modus": "tabelle",
+      "themen": ["proportionale-zuordnungen", "antiproportionale-zuordnungen"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [2, 3]},
+      "belege": {"C": ["2012/4", "2009/5", "2006/2"], "B": ["2011/5", "2008/3"], "A": ["2023/1", "2022/4", "2021/7", "2020/7", "2015/3", "2014/1", "2012/7", "2011/1", "2010/6", "2009/5", "2006/5"]}
+    },
+    {
+      "id": "s3-erkennen",
+      "titel": "Ich kann proportionale und antiproportionale Zuordnungen unterscheiden.",
+      "app": "s3_zuordnungen",
+      "modus": "erkennen",
+      "themen": ["zuordnungen"],
+      "gruppen": {"B": [1, 2], "A": [1, 2]},
+      "belege": {"B": ["2017/7"], "A": ["2019/2"]}
+    },
+    {
+      "id": "s3-verhaeltnis",
+      "titel": "Ich kann mit Verhältnissen wie 4 : 3 rechnen.",
+      "app": "s3_zuordnungen",
+      "modus": "verhaeltnis",
+      "themen": ["zuordnungen", "anteile"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2025/7", "2019/7"]}
+    },
+    {
+      "id": "s3-tempo",
+      "titel": "Ich kann Durchschnittsgeschwindigkeiten in km/h berechnen.",
+      "app": "s3_zuordnungen",
+      "modus": "tempo",
+      "themen": ["zuordnungen", "zeit"],
+      "gruppen": {"B": [2], "A": [2, 3]},
+      "belege": {"B": ["2014/8", "2013/8", "2010/8"], "A": ["2024/4"]}
+    },
+    {
+      "id": "s4-geraden",
+      "titel": "Ich kann Neben-, Scheitel-, Stufen- und Wechselwinkel nutzen.",
+      "app": "s4_winkel",
+      "modus": "geraden",
+      "themen": ["winkel-figuren"],
+      "gruppen": {"C": [1, 2], "B": [2, 3], "A": [3]},
+      "belege": {"C": ["2017/6", "2008/7", "2007/3"], "B": ["2024/6", "2023/3", "2021/5", "2015/3", "2012/4", "2011/6", "2009/4"], "A": ["2025/4", "2024/3", "2023/3", "2020/4", "2016/5", "2011/4", "2006/2"]}
+    },
+    {
+      "id": "s4-dreiecke",
+      "titel": "Ich kann Winkel in Dreiecken mit der Winkelsumme bestimmen.",
+      "app": "s4_winkel",
+      "modus": "dreiecke",
+      "themen": ["winkel-figuren"],
+      "gruppen": {"C": [1], "B": [1, 2, 3], "A": [2, 3]},
+      "belege": {"C": ["2025/6", "2019/6", "2006/5"], "B": ["2022/7", "2019/5", "2018/5", "2017/3", "2016/3", "2013/4", "2010/5", "2008/4", "2006/4"], "A": ["2026/3", "2022/5", "2018/4", "2008/4", "2007/2"]}
+    },
+    {
+      "id": "s4-vierecke",
+      "titel": "Ich kann Winkel in Vierecken bestimmen.",
+      "app": "s4_winkel",
+      "modus": "vierecke",
+      "themen": ["winkel-figuren"],
+      "gruppen": {"C": [1, 2, 3], "B": [2, 3]},
+      "belege": {"C": ["2023/6", "2020/5", "2015/6", "2013/5", "2012/5", "2010/5"], "B": ["2025/7", "2020/6"]}
+    },
+    {
+      "id": "s4-kombi",
+      "titel": "Ich kann Winkel in zusammengesetzten Figuren schrittweise berechnen.",
+      "app": "s4_winkel",
+      "modus": "kombi",
+      "themen": ["winkel-figuren"],
+      "gruppen": {"B": [2], "A": [2, 3]},
+      "belege": {"B": ["2008/4", "2006/4"], "A": ["2026/3", "2021/3", "2019/4", "2017/5", "2015/5", "2014/4", "2013/6", "2012/4", "2010/4", "2009/4", "2006/2"]}
+    },
+    {
+      "id": "s5-achsen",
+      "titel": "Ich kann alle Symmetrieachsen einer Figur finden.",
+      "app": "s5_symmetrie",
+      "modus": "achsen",
+      "themen": ["symmetrie"],
+      "gruppen": {"C": [1, 2], "B": [1, 2], "A": [2]},
+      "belege": {"C": ["2024/6", "2017/5", "2011/4"], "B": ["2023/7", "2021/7"], "A": ["2011/3"]}
+    },
+    {
+      "id": "s5-einordnen",
+      "titel": "Ich kann Achsen- und Punktsymmetrie unterscheiden.",
+      "app": "s5_symmetrie",
+      "modus": "einordnen",
+      "themen": ["symmetrie"],
+      "gruppen": {"B": [1], "A": [1]},
+      "belege": {"B": ["2019/7", "2007/2"], "A": ["2016/4"]}
+    },
+    {
+      "id": "s5-auswahl",
+      "titel": "Ich kann aus mehreren Zeichen die mit einer bestimmten Symmetrie auswählen.",
+      "app": "s5_symmetrie",
+      "modus": "auswahl",
+      "themen": ["symmetrie"],
+      "gruppen": {"C": [1], "B": [2], "A": [2, 3]},
+      "belege": {"C": ["2024/6", "2017/5"], "B": ["2026/8", "2023/7", "2021/7", "2019/7", "2017/8", "2012/5", "2008/2", "2007/2", "2006/2"], "A": ["2026/4", "2025/5", "2024/5", "2023/5", "2022/7", "2021/5", "2020/6", "2019/5", "2018/5", "2017/4", "2015/2", "2013/4", "2011/3", "2010/5", "2007/4"]}
+    },
+    {
+      "id": "s5-muster",
+      "titel": "Ich kann Muster achsen- oder punktsymmetrisch ergänzen.",
+      "app": "s5_symmetrie",
+      "modus": "muster",
+      "themen": ["symmetrie"],
+      "gruppen": {"C": [1, 2], "A": [2, 3]},
+      "belege": {"C": ["2020/7"], "A": ["2016/4", "2008/5"]}
+    },
+    {
+      "id": "s6-einsetzen",
+      "titel": "Ich kann den Wert eines Terms berechnen.",
+      "app": "s6_terme",
+      "modus": "einsetzen",
+      "themen": ["terme-variablen", "gleichungen-terme"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [3]},
+      "belege": {"C": ["2010/4", "2007/6"], "B": ["2025/6", "2024/3", "2022/5", "2021/3", "2020/2", "2019/8", "2018/4", "2017/5", "2016/5", "2014/3", "2013/3", "2011/1", "2009/7", "2007/6", "2006/5"], "A": ["2025/1", "2023/6", "2021/6", "2018/1", "2016/1", "2014/7", "2011/7", "2010/1", "2007/7"]}
+    },
+    {
+      "id": "s6-rueckwaerts",
+      "titel": "Ich kann aus dem Wert eines Terms die Zahl für x bestimmen.",
+      "app": "s6_terme",
+      "modus": "rueckwaerts",
+      "themen": ["gleichungen", "gleichungen-terme"],
+      "gruppen": {"B": [1, 2], "A": [3]},
+      "belege": {"B": ["2025/6", "2024/3", "2022/5", "2020/2", "2018/4", "2017/5", "2016/5", "2014/3", "2013/3", "2009/7", "2007/6"], "A": ["2025/1", "2023/6", "2018/1", "2016/1", "2015/8", "2014/3", "2012/3", "2010/1"]}
+    },
+    {
+      "id": "s6-folgen",
+      "titel": "Ich kann die Regel einer Zahlenfolge erkennen und fehlende Zahlen ergänzen.",
+      "app": "s6_terme",
+      "modus": "folgen",
+      "themen": ["folgen"],
+      "gruppen": {"C": [1, 2, 3], "B": [1, 2, 3]},
+      "belege": {"C": ["2026/8", "2016/8"], "B": ["2025/8", "2022/8", "2018/8"]}
+    },
+    {
+      "id": "s6-aufstellen",
+      "titel": "Ich kann zu einem Text den passenden Term finden.",
+      "app": "s6_terme",
+      "modus": "aufstellen",
+      "themen": ["terme-variablen", "gleichungen-terme"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2015/8", "2006/7"]}
+    },
+    {
+      "id": "s6-figur",
+      "titel": "Ich kann Umfang und Flächeninhalt einer Figur als Term angeben.",
+      "app": "s6_terme",
+      "modus": "figur",
+      "themen": ["geometrische-terme"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2025/8", "2021/8", "2016/8", "2015/7", "2013/8", "2012/5", "2009/8", "2007/8"]}
+    },
+    {
+      "id": "s7-einmal",
+      "titel": "Ich kann Wahrscheinlichkeiten bei gleich wahrscheinlichen Ergebnissen angeben.",
+      "app": "s7_wahrscheinlichkeit",
+      "modus": "einmal",
+      "themen": ["wahrscheinlichkeit"],
+      "gruppen": {"A": [1, 2]},
+      "belege": {"A": ["2025/6", "2022/6", "2020/5", "2019/6", "2015/6", "2014/5", "2013/5", "2012/6", "2011/6", "2010/7", "2009/6", "2007/6"]}
+    },
+    {
+      "id": "s7-gegen",
+      "titel": "Ich kann fehlende Wahrscheinlichkeiten bestimmen.",
+      "app": "s7_wahrscheinlichkeit",
+      "modus": "gegen",
+      "themen": ["wahrscheinlichkeit"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2026/6", "2023/4", "2017/6", "2014/5", "2013/5", "2012/6"]}
+    },
+    {
+      "id": "s7-zweimal",
+      "titel": "Ich kann bei zwei unabhängigen Schritten die Pfadregeln anwenden.",
+      "app": "s7_wahrscheinlichkeit",
+      "modus": "zweimal",
+      "themen": ["wahrscheinlichkeit"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2026/6", "2025/6", "2022/6", "2013/5", "2012/6", "2011/6", "2006/6"]}
+    },
+    {
+      "id": "s7-ohne",
+      "titel": "Ich kann Wahrscheinlichkeiten beim Ziehen ohne Zurücklegen berechnen.",
+      "app": "s7_wahrscheinlichkeit",
+      "modus": "ohne",
+      "themen": ["wahrscheinlichkeit"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2024/6", "2021/4", "2020/5", "2018/6", "2016/7", "2015/6", "2014/5", "2010/7", "2009/6", "2008/6"]}
+    },
+    {
+      "id": "s8-rechteck",
+      "titel": "Ich kann Umfang und Flächeninhalt von Rechtecken berechnen, auch rückwärts.",
+      "app": "s8_flaechen",
+      "modus": "rechteck",
+      "themen": ["flaechen-koerper"],
+      "gruppen": {"C": [1, 2], "B": [1, 2, 3]},
+      "belege": {"C": ["2024/7", "2023/7", "2022/6", "2019/7", "2015/3", "2012/6", "2010/7", "2008/5"], "B": ["2023/4", "2018/7", "2009/5", "2008/6", "2007/7"]}
+    },
+    {
+      "id": "s8-dreieck",
+      "titel": "Ich kann Flächeninhalte von Dreiecken, Parallelogrammen und Trapezen berechnen.",
+      "app": "s8_flaechen",
+      "modus": "dreieck",
+      "themen": ["flaechen-koerper"],
+      "gruppen": {"C": [1], "B": [1, 2], "A": [3]},
+      "belege": {"C": ["2021/7", "2016/4"], "B": ["2025/4", "2013/2", "2009/5", "2008/6", "2008/7"], "A": ["2020/8", "2018/7", "2009/7"]}
+    },
+    {
+      "id": "s8-zusammen",
+      "titel": "Ich kann Figuren zerlegen oder ergänzen und so berechnen.",
+      "app": "s8_flaechen",
+      "modus": "zusammen",
+      "themen": ["flaechen-koerper"],
+      "gruppen": {"C": [1, 2], "B": [2, 3], "A": [3]},
+      "belege": {"C": ["2026/6", "2025/7", "2020/7", "2018/6", "2017/7", "2014/8", "2013/7", "2009/4", "2007/5", "2006/7"], "B": ["2026/6", "2024/4", "2019/3", "2015/2", "2014/6", "2007/7"], "A": ["2024/8", "2023/8", "2019/8", "2017/8", "2008/8"]}
+    },
+    {
+      "id": "s8-koordinaten",
+      "titel": "Ich kann Flächeninhalte im Koordinatensystem bestimmen.",
+      "app": "s8_flaechen",
+      "modus": "koordinaten",
+      "themen": ["geometrie-koordinatensystem"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2026/8", "2022/8", "2014/8", "2011/8", "2006/8"]}
+    },
+    {
+      "id": "s8-koerper",
+      "titel": "Ich kann Volumen und Oberfläche von Quadern berechnen, auch rückwärts.",
+      "app": "s8_flaechen",
+      "modus": "koerper",
+      "themen": ["flaechen-koerper"],
+      "gruppen": {"C": [1, 2], "B": [1, 2, 3], "A": [3]},
+      "belege": {"C": ["2017/8", "2013/8", "2012/8", "2011/7", "2010/8", "2009/8", "2008/8", "2007/7", "2006/8"], "B": ["2026/4", "2021/8", "2020/5", "2014/5", "2013/6", "2012/7", "2010/7"], "A": ["2024/7", "2010/3"]}
+    },
+    {
+      "id": "s9-umwandeln",
+      "titel": "Ich kann Längen, Massen und Zeiten in andere Einheiten umwandeln.",
+      "app": "s9_groessen",
+      "modus": "umwandeln",
+      "themen": ["einheiten"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {"C": ["2026/2", "2024/2", "2023/3", "2022/3", "2020/2", "2018/2", "2016/1", "2010/2"]}
+    },
+    {
+      "id": "s9-ergaenzen",
+      "titel": "Ich kann Größen auf eine Zielgröße ergänzen.",
+      "app": "s9_groessen",
+      "modus": "ergaenzen",
+      "themen": ["einheiten"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {"C": ["2025/2", "2019/2", "2013/2"]}
+    },
+    {
+      "id": "s9-vergleichen",
+      "titel": "Ich kann Größen mit verschiedenen Einheiten vergleichen.",
+      "app": "s9_groessen",
+      "modus": "vergleichen",
+      "themen": ["einheiten"],
+      "gruppen": {"C": [1, 2], "B": [2]},
+      "belege": {"C": ["2021/2"], "B": ["2023/1"]}
+    },
+    {
+      "id": "s9-zeit",
+      "titel": "Ich kann mit Uhrzeiten und Zeitspannen rechnen.",
+      "app": "s9_groessen",
+      "modus": "zeit",
+      "themen": ["zeit"],
+      "gruppen": {"C": [1, 2], "B": [2]},
+      "belege": {"C": ["2012/7", "2008/2", "2006/4"], "B": ["2014/8", "2013/8", "2010/8"]}
+    },
+    {
+      "id": "s9-runden",
+      "titel": "Ich kann Zahlen auf eine angegebene Stelle runden.",
+      "app": "s9_groessen",
+      "modus": "runden",
+      "themen": ["runden"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {"C": ["2026/5", "2022/2", "2009/3"]}
+    },
+    {
+      "id": "s10-saeulen",
+      "titel": "Ich kann Säulendiagramme ablesen und auswerten.",
+      "app": "s10_daten",
+      "modus": "saeulen",
+      "themen": ["diagramme", "statistik"],
+      "gruppen": {"C": [1, 2], "B": [2]},
+      "belege": {"C": ["2025/8", "2023/8", "2021/8"], "B": ["2016/6", "2011/4"]}
+    },
+    {
+      "id": "s10-verlauf",
+      "titel": "Ich kann Liniendiagramme ablesen und Verläufe deuten.",
+      "app": "s10_daten",
+      "modus": "verlauf",
+      "themen": ["diagramme", "zuordnungen"],
+      "gruppen": {"C": [1, 2, 3], "B": [2, 3]},
+      "belege": {"C": ["2024/8", "2022/8", "2018/8", "2015/8"], "B": ["2023/8", "2020/8", "2017/7", "2015/8", "2014/7", "2009/8", "2008/8", "2007/8"]}
+    },
+    {
+      "id": "s10-zuordnen",
+      "titel": "Ich kann zu einer Situation den passenden Graphen finden.",
+      "app": "s10_daten",
+      "modus": "zuordnen",
+      "themen": ["zuordnungen", "diagramme"],
+      "gruppen": {"A": [2, 3]},
+      "belege": {"A": ["2012/8", "2010/8", "2008/7"]}
+    },
+    {
+      "id": "s10-mittelwert",
+      "titel": "Ich kann den Durchschnitt von Werten berechnen.",
+      "app": "s10_daten",
+      "modus": "mittelwert",
+      "themen": ["statistik"],
+      "gruppen": {"C": [1, 2], "B": [1, 2]},
+      "belege": {"C": ["2019/3", "2014/5", "2011/8"], "B": ["2026/7", "2016/7"]}
+    },
+    {
+      "id": "s11-planfigur",
+      "titel": "Ich kann gegebene Seiten und Winkel in einer Planfigur zuordnen.",
+      "app": "s11_dreiecke",
+      "modus": "planfigur",
+      "themen": ["dreieckskonstruktion"],
+      "gruppen": {"C": [1], "B": [1, 2]},
+      "belege": {"C": ["2026/7", "2021/6", "2020/6", "2016/6", "2013/4", "2009/6"], "B": ["2026/3", "2025/3", "2024/5", "2023/2", "2022/6", "2021/6", "2020/4", "2019/6", "2018/6", "2016/2", "2014/2", "2013/2", "2012/2", "2011/2", "2010/2", "2009/2"]}
+    },
+    {
+      "id": "s11-schritt",
+      "titel": "Ich kann eine Dreieckskonstruktion Schritt für Schritt planen.",
+      "app": "s11_dreiecke",
+      "modus": "schritt",
+      "themen": ["dreieckskonstruktion"],
+      "gruppen": {"C": [1], "B": [1, 2]},
+      "belege": {"C": ["2026/7", "2021/6", "2020/6", "2018/7", "2016/6", "2015/7", "2013/4", "2009/6"], "B": ["2026/3", "2025/3", "2024/5", "2023/2", "2022/6", "2021/6", "2020/4", "2019/6", "2018/6", "2017/2", "2016/2", "2014/2", "2013/2", "2012/2", "2011/2", "2010/2", "2009/2"]}
+    },
+    {
+      "id": "s11-moeglich",
+      "titel": "Ich kann begründen, ob es ein Dreieck mit gegebenen Stücken gibt.",
+      "app": "s11_dreiecke",
+      "modus": "moeglich",
+      "themen": ["dreieckskonstruktion"],
+      "gruppen": {"B": [2], "A": [3]},
+      "belege": {"B": ["2015/7", "2011/2"], "A": ["2018/8"]}
+    },
+    {
+      "id": "c14-regeln",
+      "titel": "Ich kann Teilbarkeitsregeln anwenden.",
+      "app": "c14_teilbarkeit",
+      "modus": "regeln",
+      "themen": ["teilbarkeit"],
+      "gruppen": {"B": [1, 2]},
+      "belege": {"B": ["2024/7", "2016/8"]}
+    },
+    {
+      "id": "c14-teilerzahl",
+      "titel": "Ich kann alle Teiler einer Zahl finden.",
+      "app": "c14_teilbarkeit",
+      "modus": "teilerzahl",
+      "themen": ["teilbarkeit"],
+      "gruppen": {"B": [1, 2]},
+      "belege": {"B": ["2016/8"]}
+    },
+    {
+      "id": "f2-gegenueber",
+      "titel": "Ich kann im Würfelnetz gegenüberliegende Flächen finden.",
+      "app": "f2_wuerfelnetze",
+      "modus": "gegenueber",
+      "themen": ["flaechen-koerper"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {"C": ["2019/8"]}
+    }
+  ],
+  "ohne_uebung": {"A": ["2021/1", "2016/6"], "B": ["2015/4", "2012/6", "2010/1", "2009/3", "2007/4"], "C": ["2022/5", "2020/8", "2019/5", "2017/4", "2015/5", "2014/6", "2014/7", "2013/6", "2011/6", "2010/6", "2009/1", "2007/1", "2007/4"]}
+}
