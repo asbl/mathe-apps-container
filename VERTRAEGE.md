@@ -25,7 +25,8 @@ Engine-Version (Pin), und der Container bleibt reiner Prüfer. Der Container bes
    dem App-Rahmen prüfen die Browser-Tests. Die Originaloberfläche hat kein `ext.js` und damit keine Haken;
    ihr Kern bleibt unverändert synchronisierbar.
 2. **Modul:** `core/{components,erweiterungen}/<name>.modul.json` mit `stufe`, `dateien` (relativ zu `core/`),
-   `hooks` (benötigte Host-Haken) und optional `braucht` (andere Module, Stufen). Alle Erweiterungsdateien müssen zu
+   `hooks` (benötigte Host-Haken) und optional `braucht` (andere Module, Stufen) sowie
+   `platzKB` (so viel darf eine App mit diesem Modul größer werden, prüft `check_dist.py` der Engine). Alle Erweiterungsdateien müssen zu
    einem Modul gehören, sonst stoppt der Build. `braucht` heißt: vorhanden, sobald Haken laufen. Beim Laden einer
    Datei darf kein anderes Modul angesprochen werden, die Reihenfolge gibt die Engine vor (Komponenten, dann
    Erweiterungen alphabetisch). Der Einzelbuild der Engine (`build.py`) prüft Dateien und `braucht` selbst.
