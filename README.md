@@ -44,9 +44,9 @@ cd mathe-apps-container
 ./test.sh --e2e                        # alle Browser-Tests
 python3 tools/sammlung.py bauen        # nur bauen
 python3 tools/sammlung.py pruefen      # alle konfigurierten App/Oberflächen-Paare, ohne Build
-python3 tools/sammlung.py pruefen --engine sek --quelle ../mathe-apps-sek-engine   # andere Engine-Arbeitskopie prüfen
-python3 tools/sammlung.py bauen --engine sek --quelle ../mathe-apps-sek-engine --scorm
-python3 tools/sammlung.py bauen --engine sek --quelle ../mathe-apps-sek-engine --lock dist/laufzeit.lock.json
+python3 tools/sammlung.py pruefen --engine sek --quelle /pfad/zu/mathe-apps-sek   # andere Engine-Arbeitskopie prüfen
+python3 tools/sammlung.py bauen --engine sek --quelle /pfad/zu/mathe-apps-sek --scorm
+python3 tools/sammlung.py bauen --engine sek --quelle /pfad/zu/mathe-apps-sek --lock dist/laufzeit.lock.json
 python3 tools/sammlung.py original --pruefen   # Abgleich mit dem Original anzeigen (Apps-Submodul)
 ```
 
@@ -94,7 +94,7 @@ Neue Apps entstehen im apps-Submodul (`asbl/mathe-apps-apps`), siehe dessen READ
 ## Verwendung
 
 - **Materialwerkstatt** (Plugin „uebungen“) liest die Manifeste aus allen Bereichen und die fertigen Dateien aus `dist/`.
-  Den Ordner findet sie über `MATERIAL_LERNAPPS_DIR`, sonst `../mathe-apps` neben dem Werkzeugrepo.
+  Den Ordner gibt die Materialwerkstatt über `MATERIAL_LERNAPPS_DIR` vor (unabhängig vom Dateisystempfad).
 - **material.it-teaching.de** bekommt die Dateien aus `dist/` beim Veröffentlichen einer Klasse.
 
 Lizenz: CC0 1.0 wie das Original (Schrift in den Engines: OFL).
