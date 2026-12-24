@@ -77,11 +77,10 @@
         {
           "app": "c1_malaufgaben",
           "modi": [
-            "gleich",
-            "gruppen",
-            "bild"
-          ],
-          "klassen_ausbau": true
+            "bilder",
+            "term",
+            "welche"
+          ]
         },
         {
           "app": "c2_malwinkel",
@@ -98,8 +97,7 @@
             "tafel",
             "reihe",
             "blitz"
-          ],
-          "klassen_ausbau": true
+          ]
         },
         {
           "app": "c5_malkreuz",
@@ -173,12 +171,12 @@
         {
           "app": "b8_rechengeschichten",
           "modi": [
-            "passiert",
-            "zeichen",
-            "stellen"
-          ],
-          "klassen_ausbau": true
+            "legen",
+            "passt",
+            "geschichte"
+          ]
         },
+        {"app": "e6_sachaufgaben", "modi": ["wer", "satzpaar", "netz"]},
         {
           "app": "d5_gleich_werkstatt",
           "modi": [
@@ -247,12 +245,10 @@
         {
           "app": "a9_vergleichen",
           "modi": [
-            "mehr",
-            "gleich",
             "zeichen",
-            "ordnen"
-          ],
-          "klassen_ausbau": true
+            "ordnen",
+            "bilden"
+          ]
         },
         {
           "app": "a12_runden",
