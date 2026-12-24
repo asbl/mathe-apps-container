@@ -431,6 +431,33 @@
       "belege": {"C": ["2026/5", "2022/2", "2009/3"]}
     },
     {
+      "id": "s9-flverstehen",
+      "titel": "Ich kann mir Flächeneinheiten vorstellen.",
+      "app": "s9_groessen",
+      "modus": "flverstehen",
+      "themen": ["einheiten"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {}
+    },
+    {
+      "id": "s9-flumwandeln",
+      "titel": "Ich kann Flächeneinheiten umwandeln.",
+      "app": "s9_groessen",
+      "modus": "flumwandeln",
+      "themen": ["einheiten"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {}
+    },
+    {
+      "id": "s9-flvergleichen",
+      "titel": "Ich kann Flächen mit verschiedenen Einheiten vergleichen.",
+      "app": "s9_groessen",
+      "modus": "flvergleichen",
+      "themen": ["einheiten"],
+      "gruppen": {"C": [1, 2]},
+      "belege": {}
+    },
+    {
       "id": "s10-saeulen",
       "titel": "Ich kann Säulendiagramme ablesen und auswerten.",
       "app": "s10_daten",
