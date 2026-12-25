@@ -12,6 +12,8 @@ Nur Python-Standardbibliothek.
     python3 tools/sammlung.py links  [--engine sek]                     core/ und dist/ je Bereich auf die Engine zeigen lassen
     python3 tools/sammlung.py test   [--engine sek] [app] [--e2e] [--webkit] [--shots]
                                                                         bauen, Aufgabentests, Metadaten, Netzprüfung, Browser-Tests
+                                                                        --jobs N: N Tests gleichzeitig (Standard 1)
+                                                                        --teil I/N: nur jede N-te App ab der I-ten (CI-Aufteilung)
     python3 tools/sammlung.py original [--bis <commit>] [--pruefen]     ruft apps/tools/original.py im apps-Submodul auf
 
 Welche Bereiche mit welcher Engine gebaut werden, wohin die Ausgabe geht und wo die Apps liegen („apps_pfad“, das
@@ -25,6 +27,7 @@ import subprocess
 import sys
 import contextlib
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 if __package__:
@@ -209,28 +212,37 @@ def bauen(eng: dict, apps: list[str], scorm: bool) -> None:
 
 
 # ---------------------------------------------------------------------------------------------------- testen
-def test(eng: dict, app: str | None, e2e: bool, flags: list[str]) -> None:
+def parallel(funktion, werte, jobs: int):
+    """funktion(wert) für alle Werte, höchstens `jobs` gleichzeitig; Ergebnisse in Eingabereihenfolge, sobald sie vorliegen."""
+    with ThreadPoolExecutor(jobs) as pool:
+        yield from zip(werte, pool.map(funktion, werte))
+
+
+def test(eng: dict, app: str | None, e2e: bool, flags: list[str], jobs: int = 1, teil: tuple[int, int] = (1, 1)) -> None:
     for b in ([app_bereich(app)] if app else bereiche(eng["name"])):
         if eng["name"] not in CFG["bereiche"][b]["engines"]:
             fail(f"{app} ({b}) wird nicht mit der Engine {eng['name']} gebaut")
     bauen(eng, [app] if app else [], scorm=True)
     names = [app] if app else sorted(p.parent.name for b in bereiche(eng["name"]) for p in (APPS / b / "apps").glob("*/manifest.json"))
-    print(f"Aufgabentests ({eng['name']}): {len(names)} Apps")
-    for n in names:
-        t = APPS / app_bereich(n) / "apps" / n / "tasks.test.js"
-        if t.exists():
-            r = run(["node", t], check=False, capture=True)
-            last = (r.stdout.strip().splitlines() or [""])[-1]
-            if r.returncode:
-                fail(f"{n}: Aufgabentest\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
-            print("  " + last)
+    names = names[teil[0] - 1::teil[1]]
+    print(f"Aufgabentests ({eng['name']}): {len(names)} Apps", flush=True)
+    aufgaben = [n for n in names if (APPS / app_bereich(n) / "apps" / n / "tasks.test.js").exists()]
+    failed = []
+    for n, r in parallel(lambda n: run(["node", APPS / app_bereich(n) / "apps" / n / "tasks.test.js"], check=False, capture=True), aufgaben, jobs):
+        if r.returncode:
+            failed.append(n)
+            print(f"  ✘ {n}: Aufgabentest\n{r.stdout[-1500:]}{r.stderr[-1500:]}", flush=True)
+        else:
+            print("  " + (r.stdout.strip().splitlines() or [""])[-1], flush=True)
+    if failed:
+        fail(f"Aufgabentests fehlgeschlagen ({eng['name']}): {', '.join(failed)}")
     for t in sorted((ROOT / "metadaten").glob("*.test.js")):
         run(["node", t])
     cmd = [sys.executable, eng["pfad"] / "tests" / "check_dist.py", "--dist", eng["dist"]]
     run(cmd + (["--web", eng["web"]] if eng.get("web") else []))
     if app or e2e:
-        failed = []
         vorhanden, _, manifeste, _ = pruefen(eng, [])
+        browser = []
         for n in names:
             t = APPS / app_bereich(n) / "tests" / f"e2e_{n}.js"
             if not t.exists():
@@ -243,13 +255,14 @@ def test(eng: dict, app: str | None, e2e: bool, flags: list[str]) -> None:
                 # der Browser-Test der Haupt-Engine (sek) deckt die App ab.
                 print(f"  ({n}: Browser-Test übersprungen, Modul {', '.join(fehlend)} fehlt in Engine {eng['name']})")
                 continue
-            r = run(["node", t] + flags, check=False, capture=not app)
+            browser.append(n)
+        for n, r in parallel(lambda n: run(["node", APPS / app_bereich(n) / "tests" / f"e2e_{n}.js"] + flags, check=False, capture=not app), browser, jobs):
             if r.returncode:
                 failed.append(n)
                 if not app:
-                    print(f"  ✘ {n}\n{(r.stdout + r.stderr)[-2500:]}")
+                    print(f"  ✘ {n}\n{(r.stdout + r.stderr)[-2500:]}", flush=True)
             elif not app:
-                print("  " + ((r.stdout.strip().splitlines() or [""])[-1]))
+                print("  " + ((r.stdout.strip().splitlines() or [""])[-1]), flush=True)
         if failed:
             fail(f"Browser-Tests fehlgeschlagen ({eng['name']}): {', '.join(failed)}")
     print(f"Sammlung mit Engine {eng['name']}: alle Tests bestanden.")
@@ -324,13 +337,22 @@ def main(argv: list[str]) -> int:
             eng['web'] = web
         bauen(eng, [a for a in argv if not a.startswith("--")], "--scorm" in argv)
     else:
+        jobs, teil = take(argv, '--jobs', '1'), take(argv, '--teil', '1/1')
+        if not re.fullmatch(r'[1-9]\d*', jobs):
+            fail('--jobs braucht eine Zahl ab 1')
+        treffer = re.fullmatch(r'([1-9]\d*)/([1-9]\d*)', teil)
+        if not treffer or int(treffer[1]) > int(treffer[2]):
+            fail('--teil braucht I/N mit 1 ≤ I ≤ N')
         unbekannt = [arg for arg in argv if arg.startswith('-') and arg not in ('--webkit', '--shots', '--e2e')]
         if unbekannt:
             fail('Unbekannte Optionen: ' + ', '.join(unbekannt))
         apps = [a for a in argv if not a.startswith("--")]
         if len(apps) > 1:
             fail('test akzeptiert höchstens eine App; ohne App wird die gesamte Sammlung geprüft')
-        args = (eng, apps[0] if apps else None, "--e2e" in argv, [a for a in argv if a in ("--webkit", "--shots")])
+        args = (eng, apps[0] if apps else None, "--e2e" in argv, [a for a in argv if a in ("--webkit", "--shots")],
+                int(jobs), (int(treffer[1]), int(treffer[2])))
+        if apps and teil != '1/1':
+            fail('--teil gilt nur für die gesamte Sammlung')
         with vorlaeufig_verknuepft(eng):
             test(*args)
     return 0

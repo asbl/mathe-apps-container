@@ -10,6 +10,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Neuer Push auf denselben PR bricht den veralteten Lauf ab; alle anderen Läufe bleiben unberührt.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -18,7 +23,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [grundschule, sek]
+        # Jeder Teil baut die ganze Sammlung und testet seinen Anteil der Apps.
+        include:
+          - { engine: grundschule, teil: 1/2 }
+          - { engine: grundschule, teil: 2/2 }
+          - { engine: sek, teil: 1/4 }
+          - { engine: sek, teil: 2/4 }
+          - { engine: sek, teil: 3/4 }
+          - { engine: sek, teil: 4/4 }
     runs-on: ubuntu-24.04      # feste Version, damit sich die Testumgebung nicht von selbst ändert
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +43,7 @@ jobs:
         with:
           node-version: "22"
       - name: Laufzeitverträge und App-Manifeste
-        if: matrix.engine == 'sek'
+        if: matrix.engine == 'sek' && matrix.teil == '1/4'
         run: |
           python3 -m pip install 'jsonschema>=4.18,<5'
           python3 -m unittest discover -s tests -p 'test_vertraege.py'
@@ -40,10 +52,10 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.66.1
           npx playwright install --with-deps chromium
           sudo apt-get install -y -q fonts-dejavu-core fonts-noto-core > /dev/null
-      - name: Bauen und alle Tests (Engine ${{ matrix.engine }})
+      - name: Bauen und alle Tests (Engine ${{ matrix.engine }}, Teil ${{ matrix.teil }})
         env:
           PW_PATH: ${{ github.workspace }}/node_modules/playwright
-        run: python3 tools/sammlung.py test --engine ${{ matrix.engine }} --e2e
+        run: python3 tools/sammlung.py test --engine ${{ matrix.engine }} --e2e --jobs 4 --teil ${{ matrix.teil }}
       - name: Größenprüfung (keine großen Dateien einchecken; nur Blobs dieses Repos, keine Submodule)
         run: |
           git ls-tree -r -l HEAD | awk -F'\t' '{split($1,a," "); if (a[2]=="blob" && a[4]+0>1000000) print a[4]"  "$2}' | tee /tmp/big.txt | head -5
